@@ -61,7 +61,7 @@ check(appSource.includes('esc(P.transition)'), 'summary does not render the tran
 check(appSource.includes('esc(P.opportunity)'), 'summary does not render the opportunity statement');
 check(appSource.includes('role.functionalScope'), 'experience does not render functional scope');
 check(appSource.includes('P.toolGroups.map'), 'skills section does not render grouped tools');
-check(appSource.includes('download="Titash_Sinha_Resume_2026.pdf"'), 'CV download filename is outdated');
+check(appSource.includes('download="Titash_Sinha_AI_Content_Strategist_Resume.pdf"'), 'CV download filename is outdated');
 
 const indexSource = read('index.html');
 check(indexSource.includes('<title>Titash Sinha — B2B Content & Marketing Operations</title>'), 'browser title is inconsistent');
