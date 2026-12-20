@@ -383,3 +383,24 @@ body.editing .face{transform:rotate(312deg)}
  .confetti-pref{display:inline-flex;gap:8px;align-items:center;background:#f5e6b7;padding:6px 11px;margin:4px auto 18px;font:600 14px Sans;cursor:pointer}
  .confetti-pref input{width:17px;height:17px;margin:0;accent-color:var(--blue);cursor:pointer}
 }
+
+#music-tip{
+ position:absolute;top:calc(100% + 17px);right:calc(2.6% + 47px);
+ pointer-events:none;color:var(--blue);font:700 21px/1 Hand;
+ text-align:center;transform:rotate(-4deg);text-shadow:0 0 5px var(--paper)
+}
+#music-tip svg{position:absolute;width:45px;left:100%;bottom:45%}
+@media(max-width:760px){
+ #music-tip{right:48px;top:calc(100% + 8px);font-size:17px}
+ #music-tip svg{width:43px;height:78px;bottom:40%}
+}
+#music-tip .tip-mobile{display:none}
+@media(max-width:760px){
+ #music-tip svg:first-of-type{display:none}
+ #music-tip .tip-mobile{display:block;width:48px;right:-46px;left:auto;bottom:38%;transform:rotate(4deg)}
+}
+
+@media (prefers-reduced-motion: no-preference){
+ #music-tip svg{animation:music-nudge 1.8s ease-in-out infinite}
+ @keyframes music-nudge{50%{translate:0 -4px}}
+}

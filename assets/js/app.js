@@ -163,7 +163,13 @@ function fadeMusic(target){
   fadeFrame=requestAnimationFrame(step)
 }
 let attempt=0
+const musicTip=document.getElementById('music-tip')
+let tipShown=false
+function hideMusicTip(){
+  if(musicTip)musicTip.hidden=true
+}
 function musicLabel(label){
+  if(label!=='Play')hideMusicTip()
   soundButton.setAttribute('aria-pressed',String(label==='On'))
   soundButton.querySelector('span').textContent=label
 }
@@ -189,6 +195,11 @@ function syncMusic(){
     if(id!==attempt||!musicOn)return
     retry=true
     musicLabel('Play')
+    if(musicTip&&!tipShown&&!document.hidden){
+      tipShown=true
+      musicTip.hidden=false
+      setTimeout(hideMusicTip,15000)
+    }
   })
 }
 soundButton.onclick=()=>{
