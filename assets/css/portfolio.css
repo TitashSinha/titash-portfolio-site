@@ -378,7 +378,7 @@ body.editing .face{transform:rotate(312deg)}
   .face{transition:transform .72s cubic-bezier(.32,.02,.18,1)}
 }
 
-.confetti-pref{display:none}
+
 @media(prefers-reduced-motion:reduce){
  .confetti-pref{display:inline-flex;gap:8px;align-items:center;background:#f5e6b7;padding:6px 11px;margin:4px auto 18px;font:600 14px Sans;cursor:pointer}
  .confetti-pref input{width:17px;height:17px;margin:0;accent-color:var(--blue);cursor:pointer}

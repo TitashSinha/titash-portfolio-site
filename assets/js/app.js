@@ -320,7 +320,7 @@ let burst, animation, burstTimer, restoreFrame
 // Respect reduced motion unless this visitor opts in to the copy celebration.
 const confettiControl=document.querySelector('#allow-confetti')
 if(confettiControl){
-  try{confettiControl.checked=localStorage.getItem('ts-confetti')==='on'}catch{}
+  try{confettiControl.checked=localStorage.getItem('ts-confetti')!=='off'}catch{}
   confettiControl.addEventListener('change',()=>{
     try{localStorage.setItem('ts-confetti',confettiControl.checked?'on':'off')}catch{}
     if(!confettiControl.checked)clearBurst()
@@ -346,7 +346,7 @@ function clearBurst(){
 // Shubh Dubey, Confetti. https://lottiefiles.com/free-animation/confetti-3ofTs67sBx
 // https://lottiefiles.com/page/license
 function celebrate(button){
-  if((still.matches&&!confettiControl?.checked)||!window.lottie||!window.confettiData)return
+  if(!confettiControl?.checked||!window.lottie||!window.confettiData)return
   clearBurst()
   cancelAnimationFrame(restoreFrame)
   const box=button.getBoundingClientRect()
